@@ -49,13 +49,7 @@ export const HeroSection = ({ data }) => {
             onClick={() => scrollTo('details-section')}
             className="kayal-nav-link font-sans text-xs tracking-[0.18em] uppercase text-[#5C5148] hover:text-[#2A4D45] transition-colors cursor-pointer"
           >
-            Wedding Details
-          </button>
-          <button
-            onClick={() => scrollTo('venue-section')}
-            className="kayal-nav-link font-sans text-xs tracking-[0.18em] uppercase text-[#5C5148] hover:text-[#2A4D45] transition-colors cursor-pointer"
-          >
-            Venue
+            Events & Venues
           </button>
           <button
             onClick={() => scrollTo('gallery-section')}

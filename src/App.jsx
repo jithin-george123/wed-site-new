@@ -1,10 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { DEFAULT_WEDDING_DATA } from './constants';
 import { HeroSection } from './components/HeroSection';
-import { DetailsSection } from './components/DetailsSection';
+import { WeddingDetailsSection } from './components/WeddingDetailsSection';
 import { StorySection } from './components/StorySection';
-import { EventsSection } from './components/EventsSection';
-import { VenueSection } from './components/VenueSection';
 import { GallerySection } from './components/GallerySection';
 import { VideoSection } from './components/VideoSection';
 import { RsvpSection } from './components/RsvpSection';
@@ -78,15 +76,7 @@ export function App() {
           <StorySection data={data} />
         )}
 
-        <DetailsSection data={data} />
-
-        {data.sections?.events !== false && (
-          <EventsSection data={data} />
-        )}
-
-        {data.sections?.venue !== false && (
-          <VenueSection data={data} />
-        )}
+        <WeddingDetailsSection data={data} />
 
         {data.sections?.gallery !== false && (
           <GallerySection data={data} />
