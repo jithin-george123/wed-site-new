@@ -96,10 +96,8 @@ greater`,
   images: {
     coupleStory: "/wedding/photos/photo1.jpg",
     gallery1: "/wedding/photos/photo2.jpg",
-    gallery2: "/wedding/photos/photo3.jpg",
-    gallery3: "/wedding/photos/photo4.jpg",
-    gallery4: "/wedding/photos/photo5.jpg",
-    gallery5: "/wedding/photos/photo6.jpg"
+    gallery2: "/wedding/photos/photo4.jpg",
+    gallery3: "/wedding/photos/photo6.jpg"
   },
   sections: {
     story: true,
@@ -114,11 +112,9 @@ greater`,
 };
 
 export const GALLERY_ITEMS_CONFIG = [
-  { key: "gallery1", label: "Our Journey", subtitle: "Where it all began", gridClass: "col-span-12 md:col-span-6" },
-  { key: "gallery2", label: "Laughter & Warmth", subtitle: "Cherished memories", gridClass: "col-span-12 md:col-span-6" },
-  { key: "gallery3", label: "Quiet Moments", subtitle: "Finding home in each other", gridClass: "col-span-12 sm:col-span-4" },
-  { key: "gallery4", label: "Celebration of Love", subtitle: "Surrounded by loved ones", gridClass: "col-span-12 sm:col-span-4" },
-  { key: "gallery5", label: "Forever Together", subtitle: "A shared horizon", gridClass: "col-span-12 sm:col-span-4" }
+  { key: "gallery1", label: "Our Journey", subtitle: "Where it all began", gridClass: "col-span-12 sm:col-span-4" },
+  { key: "gallery2", label: "Quiet Moments", subtitle: "Finding home in each other", gridClass: "col-span-12 sm:col-span-4" },
+  { key: "gallery3", label: "Forever Together", subtitle: "A shared horizon", gridClass: "col-span-12 sm:col-span-4" }
 ];
 
 export const MUSIC_PRESETS = [

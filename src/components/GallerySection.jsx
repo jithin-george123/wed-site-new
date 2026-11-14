@@ -15,9 +15,19 @@ export const GallerySection = ({ data }) => {
 
   const [activeIdx, setActiveIdx] = useState(null);
 
-  const galleryList = GALLERY_ITEMS_CONFIG.map((item, idx) => ({
+  const defaultGalleryMap = {
+    gallery1: '/wedding/photos/photo2.jpg',
+    gallery2: '/wedding/photos/photo4.jpg',
+    gallery3: '/wedding/photos/photo6.jpg'
+  };
+
+  const galleryList = GALLERY_ITEMS_CONFIG.map((item) => ({
     ...item,
-    src: getAssetUrl(images[item.key] || `/wedding/photos/photo${idx + 2}.jpg`)
+    src: getAssetUrl(
+      images[item.key] && !images[item.key].includes('photo3.jpg') && !images[item.key].includes('photo5.jpg')
+        ? images[item.key]
+        : defaultGalleryMap[item.key] || '/wedding/photos/photo2.jpg'
+    )
   }));
 
   const openLightbox = (index) => setActiveIdx(index);

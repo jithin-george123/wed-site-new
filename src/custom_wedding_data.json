@@ -91,10 +91,8 @@
   "images": {
     "coupleStory": "/wedding/photos/photo1.jpg",
     "gallery1": "/wedding/photos/photo2.jpg",
-    "gallery2": "/wedding/photos/photo3.jpg",
-    "gallery3": "/wedding/photos/photo4.jpg",
-    "gallery4": "/wedding/photos/photo5.jpg",
-    "gallery5": "/wedding/photos/photo6.jpg"
+    "gallery2": "/wedding/photos/photo4.jpg",
+    "gallery3": "/wedding/photos/photo6.jpg"
   },
   "sections": {
     "story": true,
