@@ -13,6 +13,7 @@ node_modules
 dist
 dist-ssr
 *.local
+.netlify
 
 # Temporary / Scratch files
 __pycache__/
