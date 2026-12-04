@@ -52,7 +52,7 @@ export default defineConfig({
     host: '0.0.0.0',
     port: 3000,
     watch: {
-      ignored: ['**/photos/**', '**/custom_wedding_data.json', '**/.user_uploaded/**', '**/scripts/**']
+      ignored: ['**/photos/**', '**/.user_uploaded/**', '**/scripts/**']
     }
   }
 })

@@ -41,9 +41,9 @@ export const FamilySection = ({ data }) => {
   const bride = family.bride || {
     heading: "BRIDE'S FAMILY",
     name: "Jomol Jonny",
-    parents: "D/O Mr. Jonny & Mrs. Judy",
-    siblings: "",
-    address: ""
+    parents: "D/O Mr. PM Jonny & Mrs. Judy Jonny",
+    siblings: "Siblings: Leethiya PJ\nBabu Joy",
+    address: "Vyppin, Ernakulam"
   };
 
   return (
