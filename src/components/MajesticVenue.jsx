@@ -91,6 +91,7 @@ export const MajesticVenue = ({ data }) => {
               style={{ border: 0 }}
               allowFullScreen
               loading="lazy"
+              tabIndex={-1}
               referrerPolicy="no-referrer-when-downgrade"
               title={`${venue.name} Location`}
               className="w-full block"

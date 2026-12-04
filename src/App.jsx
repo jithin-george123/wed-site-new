@@ -20,13 +20,29 @@ export function App() {
   const musicRef = useRef(null);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, []);
 
-  // Lock body scroll until envelope is opened, and update theme-color meta
+  // Lock scroll until envelope is opened, ensure page opens at top, and update theme-color meta
   useEffect(() => {
-    if (isPreview) return;
-    document.body.style.overflow = open ? '' : 'hidden';
+    if (isPreview) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      return;
+    }
+
+    const overflowValue = open ? '' : 'hidden';
+    document.documentElement.style.overflow = overflowValue;
+    document.body.style.overflow = overflowValue;
+
+    if (open) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      });
+    }
 
     const themeColor = open ? '#4C5A44' : data.entryColor || '#a8a28a';
     document.documentElement.style.backgroundColor = open ? '#F5F2EB' : themeColor;
@@ -35,6 +51,7 @@ export function App() {
     });
 
     return () => {
+      document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
     };
   }, [open, isPreview, data.entryColor]);
