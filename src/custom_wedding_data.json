@@ -9,14 +9,14 @@
   "dateDay": "Wednesday",
   "dateIso": "2026-12-30T10:30:00",
   "muhurthamTime": "10:30 AM",
-  "heroVenueLine": "DAFFODILS Convention centre · Kozhikode",
+  "heroVenueLine": "St. Francis of Assisi Church Perambra",
   "contactEmail": "",
   "footerQuote": "BOUND BY DESTINY · BLESSED BY LOVE",
   "venues": [
     {
       "id": "church",
       "tabLabel": "Ceremony · Church",
-      "name": "St. Francis Church",
+      "name": "St. Francis of Assisi Church Perambra",
       "when": "30 December 2026 · 10:30 AM",
       "streetAddress": "Wedding Holy Qurbana & Nuptial Blessing",
       "locality": "Perambra, Kozhikode, Kerala 673525",
@@ -53,7 +53,7 @@
       "id": "event_1",
       "time": "10:30 AM – 11:30 AM",
       "title": "Wedding Holy Qurbana",
-      "description": "Solemnization & Nuptial Blessing\n\nSt. Francis Church, Perambra"
+      "description": "Solemnization & Nuptial Blessing\n\nSt. Francis of Assisi Church Perambra"
     },
     {
       "id": "event_2",
@@ -112,7 +112,7 @@
       "subtitle": "And now, we begin forever"
     }
   ],
-  "musicSrc": "/music/5.mp3",
+  "musicSrc": "/music/love-story-violin.mp3",
   "entryBase": "/entry/21/mobile",
   "entryColor": "#a8a28a",
   "entryTextColor": "#e7e5e2"

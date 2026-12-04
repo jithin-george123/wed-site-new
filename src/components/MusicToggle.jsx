@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 import { getAssetUrl } from '../utils/assets';
 
-export const MusicToggle = ({ src = '/music/5.mp3', musicRef }) => {
+export const MusicToggle = ({ src = '/music/love-story-violin.mp3', musicRef }) => {
   const [playing, setPlaying] = useState(false);
   const audioRef = useRef(null);
 
