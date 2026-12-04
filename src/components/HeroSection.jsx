@@ -46,6 +46,12 @@ export const HeroSection = ({ data }) => {
             Our Story
           </button>
           <button
+            onClick={() => scrollTo('family-section')}
+            className="kayal-nav-link font-sans text-xs tracking-[0.18em] uppercase text-[#5C5148] hover:text-[#2A4D45] transition-colors cursor-pointer"
+          >
+            Families
+          </button>
+          <button
             onClick={() => scrollTo('details-section')}
             className="kayal-nav-link font-sans text-xs tracking-[0.18em] uppercase text-[#5C5148] hover:text-[#2A4D45] transition-colors cursor-pointer"
           >

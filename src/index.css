@@ -1,47 +1,92 @@
-@import "./kayal.css";
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Additional subtle animations and utility classes */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+:root {
+  --font-display: "Cinzel", "Forum", Georgia, serif;
+  --font-body: "Jost", system-ui, sans-serif;
+
+  /* Majestic Theme Palette */
+  --c0: #4C5A44;
+  --c1: #829274;
+  --c2: #3A4034;
+  --c3: #7B8271;
+  --c4: #F5F2EB;
+  --c5: #F1EEE5;
+  --c6: #F6F4ED;
+  --c7: #414A39;
+  --c8: #D5D7C6;
+  --c9: #A3894F;
+  --c10: #98A18B;
+
+  --c0-rgb: 76 90 68;
+  --c1-rgb: 130 146 116;
+  --c2-rgb: 58 64 52;
+  --c3-rgb: 123 130 113;
+  --c4-rgb: 245 242 235;
+  --c5-rgb: 241 238 229;
+  --c6-rgb: 246 244 237;
+  --c7-rgb: 65 74 57;
+  --c8-rgb: 213 215 198;
+  --c9-rgb: 163 137 79;
+  --c10-rgb: 152 161 139;
+
+  --envelope-foreground: #e7e5e2;
+  --envelope-foreground-rgb: 231 229 226;
 }
 
-@keyframes pulseSlow {
-  0%, 100% { transform: scale(1); opacity: 0.9; }
-  50% { transform: scale(1.03); opacity: 1; }
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
 }
 
-.animate-fade-in {
-  animation: fadeIn 0.4s ease-out forwards;
+body {
+  font-family: var(--font-body);
+  background-color: var(--c4);
+  color: var(--c2);
+  overflow-x: hidden;
 }
 
-.animate-pulse-slow {
-  animation: pulseSlow 4s ease-in-out infinite;
+@keyframes float-heart {
+  0%, 100% {
+    opacity: 0.1;
+    transform: translateY(-8px) rotate(-8deg) scale(1);
+  }
+  50% {
+    opacity: 0.15;
+    transform: translateY(8px) rotate(8deg) scale(1.15);
+  }
 }
 
-/* Glassmorphism drawer styles */
-.kayal-glass-panel {
-  background: rgba(250, 247, 240, 0.96);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+.float-heart {
+  animation: float-heart var(--heart-duration, 7s) ease-in-out var(--heart-delay, 0s) infinite;
 }
 
-/* Custom scrollbars */
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentle-float 3s ease-in-out infinite;
+}
+
+/* Custom subtle scrollbars matching Majestic palette */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #FAF7F0;
+  background: #F5F2EB;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C4A46E;
+  background: #A3894F;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #9E7D47;
+  background: #4C5A44;
 }

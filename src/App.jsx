@@ -1,106 +1,77 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { DEFAULT_WEDDING_DATA } from './constants';
-import { HeroSection } from './components/HeroSection';
-import { WeddingDetailsSection } from './components/WeddingDetailsSection';
-import { StorySection } from './components/StorySection';
-import { GallerySection } from './components/GallerySection';
-import { VideoSection } from './components/VideoSection';
-import { RsvpSection } from './components/RsvpSection';
-import { FooterSection } from './components/FooterSection';
-import { MusicPlayer } from './components/MusicPlayer';
-import { AutoscrollEngine } from './components/AutoscrollEngine';
-import { getAssetUrl } from './utils/assets';
+import { EnvelopeOverlay } from './components/EnvelopeOverlay';
+import { FloatingHearts } from './components/FloatingHearts';
+import { MusicToggle } from './components/MusicToggle';
+import { MajesticHero } from './components/MajesticHero';
+import { MajesticCountdown } from './components/MajesticCountdown';
+import { MajesticVenue } from './components/MajesticVenue';
+import { MajesticSchedule } from './components/MajesticSchedule';
+import { MajesticStory } from './components/MajesticStory';
+import { MajesticGallery } from './components/MajesticGallery';
+import { MajesticFooter } from './components/MajesticFooter';
 
 export function App() {
-  // Query parameters: preview=true, autoscroll=true
   const searchParams = new URLSearchParams(window.location.search);
-  const isAutoscroll = searchParams.get('autoscroll') === 'true';
+  const isPreview = searchParams.get('preview') === 'true';
 
-  // Load wedding data from disk (/api/load) or defaults
-  const [data, setData] = useState(() => {
-    try {
-      const saved = localStorage.getItem('kayal_wedding_custom_data');
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        return { ...DEFAULT_WEDDING_DATA, ...parsed };
-      }
-    } catch (e) {}
-    return DEFAULT_WEDDING_DATA;
-  });
+  const [data] = useState(DEFAULT_WEDDING_DATA);
+  const [open, setOpen] = useState(isPreview);
+  const musicRef = useRef(null);
 
-  // Always sync with saved custom_wedding_data.json on disk
   useEffect(() => {
-    fetch('/api/load')
-      .then(res => res.ok ? res.json() : null)
-      .then(serverData => {
-        if (serverData && (serverData.groomName || serverData.date)) {
-          setData(prev => ({ ...DEFAULT_WEDDING_DATA, ...prev, ...serverData }));
-          try {
-            localStorage.setItem('kayal_wedding_custom_data', JSON.stringify({ ...DEFAULT_WEDDING_DATA, ...serverData }));
-          } catch (e) {}
-        }
-      })
-      .catch(() => {});
+    window.scrollTo(0, 0);
   }, []);
 
-  // Load RSVPs
-  const [rsvps, setRsvps] = useState(() => {
-    try {
-      const saved = localStorage.getItem('kayal_wedding_rsvps');
-      if (saved) return JSON.parse(saved);
-    } catch (e) {}
-    return [];
-  });
+  // Lock body scroll until envelope is opened, and update theme-color meta
+  useEffect(() => {
+    if (isPreview) return;
+    document.body.style.overflow = open ? '' : 'hidden';
 
-  const handleRsvpSubmit = (newRsvp) => {
-    setRsvps((prev) => [newRsvp, ...prev]);
-  };
+    const themeColor = open ? '#4C5A44' : data.entryColor || '#a8a28a';
+    document.documentElement.style.backgroundColor = open ? '#F5F2EB' : themeColor;
+    document.querySelectorAll('meta[name="theme-color"]').forEach((el) => {
+      el.setAttribute('content', themeColor);
+    });
+
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [open, isPreview, data.entryColor]);
+
+  const entryShown = !open && !isPreview;
+  const shouldPlay = !entryShown;
 
   return (
-    <div className="kayal-wedding-wrapper min-h-screen bg-[#FAF7F0] text-[#2C241E] font-serif relative">
-      {/* Background paper texture overlay */}
-      <div className="kayal-paper-texture" />
+    <div className="min-h-screen bg-c4 text-c2 font-body relative">
+      {entryShown && (
+        <EnvelopeOverlay
+          entryBase={data.entryBase}
+          musicRef={musicRef}
+          onOpen={() => setOpen(true)}
+        />
+      )}
 
-      {/* Jasmine corner floral element */}
-      <img
-        src={getAssetUrl('/kayal/jasmine_corner.png')}
-        alt="Jasmine Flowers Decoration"
-        className="kayal-corner-jasmine pointer-events-none z-20"
-      />
+      <div className={`min-h-screen ${entryShown ? 'bg-[#a8a28a]' : 'bg-c4'}`}>
+        <div
+          className={`min-h-screen relative transition-opacity duration-500 ${
+            entryShown ? 'opacity-0' : 'opacity-100'
+          }`}
+        >
+          <MusicToggle src={data.musicSrc} musicRef={musicRef} />
+          <FloatingHearts visible={open || isPreview} />
 
-      {/* Main Content Sections */}
-      <main className="relative z-10">
-        <HeroSection data={data} />
-
-        {data.sections?.story !== false && (
-          <StorySection data={data} />
-        )}
-
-        <WeddingDetailsSection data={data} />
-
-        {data.sections?.gallery !== false && (
-          <GallerySection data={data} />
-        )}
-
-        {data.sections?.videos !== false && (
-          <VideoSection data={data} />
-        )}
-
-        {data.sections?.rsvp !== false && (
-          <RsvpSection
-            data={data}
-            onRsvpSubmit={handleRsvpSubmit}
-          />
-        )}
-
-        <FooterSection data={data} />
-      </main>
-
-      {/* Ambient Audio Player */}
-      <MusicPlayer data={data} />
-
-      {/* Autoscroll Feature */}
-      <AutoscrollEngine initialEnabled={isAutoscroll} />
+          <main className="overflow-hidden relative z-[1]">
+            <MajesticHero data={data} shouldPlay={shouldPlay} />
+            <MajesticCountdown data={data} />
+            <MajesticVenue data={data} />
+            <MajesticSchedule data={data} />
+            <MajesticStory data={data} />
+            <MajesticGallery data={data} />
+            <MajesticFooter data={data} />
+          </main>
+        </div>
+      </div>
     </div>
   );
 }

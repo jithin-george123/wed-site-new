@@ -7,29 +7,31 @@ export default {
   theme: {
     extend: {
       colors: {
-        kayal: {
-          bg: "#FAF7F0",
-          "bg-alt": "#F4EFE6",
-          primary: "#2C241E",
-          secondary: "#5C5148",
-          muted: "#8A7E75",
-          teal: "#2A4D45",
-          "teal-accent": "#3F685E",
-          "teal-light": "#5A857A",
-          gold: "#9E7D47",
-          "gold-light": "#C4A46E",
-          border: "rgba(92, 81, 72, 0.18)",
-          "border-light": "rgba(92, 81, 72, 0.1)",
-        }
+        c0: "rgb(var(--c0-rgb) / <alpha-value>)",
+        c1: "rgb(var(--c1-rgb) / <alpha-value>)",
+        c2: "rgb(var(--c2-rgb) / <alpha-value>)",
+        c3: "rgb(var(--c3-rgb) / <alpha-value>)",
+        c4: "rgb(var(--c4-rgb) / <alpha-value>)",
+        c5: "rgb(var(--c5-rgb) / <alpha-value>)",
+        c6: "rgb(var(--c6-rgb) / <alpha-value>)",
+        c7: "rgb(var(--c7-rgb) / <alpha-value>)",
+        c8: "rgb(var(--c8-rgb) / <alpha-value>)",
+        c9: "rgb(var(--c9-rgb) / <alpha-value>)",
+        c10: "rgb(var(--c10-rgb) / <alpha-value>)",
+        "envelope-foreground": "rgb(var(--envelope-foreground-rgb) / <alpha-value>)",
       },
       fontFamily: {
-        serif: ['"Cormorant Garamond"', 'Cinzel', 'Georgia', 'serif'],
-        script: ['"Great Vibes"', '"Alex Brush"', '"Pinyon Script"', 'cursive'],
-        malayalam: ['"Noto Serif Malayalam"', 'Gayathri', 'Manjari', 'serif'],
-        sans: ['Montserrat', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-      }
+        display: ['"Cinzel"', '"Forum"', 'Georgia', 'serif'],
+        body: ['"Jost"', 'system-ui', 'sans-serif'],
+        serif: ['"Cinzel"', '"Forum"', 'Georgia', 'serif'],
+        sans: ['"Jost"', 'system-ui', 'sans-serif'],
+        malayalam: ['"Noto Serif Malayalam"', 'serif'],
+      },
+      transitionDuration: {
+        2000: "2000ms",
+        3000: "3000ms",
+      },
     },
   },
   plugins: [],
-}
-
+};
